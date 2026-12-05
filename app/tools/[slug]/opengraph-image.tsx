@@ -12,9 +12,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOg({
     title: tpl ? tpl.name[locale] : "AIGen",
     subtitle: tpl
-      ? locale === "id"
-        ? `Alat AI ${tpl.category[locale]} · AIGen`
-        : `AI ${tpl.category[locale]} tool · AIGen`
+      ? `AI ${tpl.category[locale]} tool · AIGen`
       : "AI writing tools",
   });
 }
