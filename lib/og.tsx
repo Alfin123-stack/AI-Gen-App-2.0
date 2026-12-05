@@ -22,7 +22,8 @@ export function renderOg({
     top,
     borderRadius: size,
     background: bg,
-    border,
+    // Satori error ("reading 'trim'") bila `border: undefined`; sertakan hanya jika ada.
+    ...(border ? { border } : {}),
   });
   return new ImageResponse(
     (
