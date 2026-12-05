@@ -1,0 +1,424 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Identitas "Batik Tulis Digital"
+   Dua tema: Nila Malam (dark) dan Biru Luntur (light).
+   Hanya token di blok :root / .dark yang berisi nilai warna; semua
+   utilitas Tailwind membaca variabel ini sehingga tema berganti tanpa
+   mengubah komponen.
+------------------------------------------------------------------- */
+:root {
+  /* Biru Luntur (light) */
+  --canvas: #eaf0f6;
+  --band: #f2f6fa;
+  --band-lift: #e3eaf2;
+  --panel: #f5f8fb;
+  --edge: #d2dce7;
+  --chip: #dde6ef;
+  --ink: #0e2036; /* teks utama */
+  --ink-2: #4b6078; /* teks sekunder */
+  --ink-3: #667a90; /* label dekoratif */
+  --kunyit: #f2b33d; /* isi tombol & sorotan */
+  --kunyit-ink: #0a1b2b; /* teks di atas kunyit */
+  --kunyit-text: #8a5a00; /* kunyit sebagai teks kecil */
+  --sig-blue: #2d5a8c;
+  --sig-green: #0b7a68;
+  --sig-orange: #8a5a00;
+  --sig-rose: #b83a55;
+  --perf-lead: #c98a14;
+  --perf-base: #8da4bc;
+  --perf-off: #cfdae6;
+  --hi: #f6f9fc; /* panel antarmuka terang pada demo */
+  --hi-ink: #0e2036;
+  --hi-sub: #5b6f86;
+  --hole: #f9fbfd;
+
+  /* warna ilustrasi (wax-resist: garis terang di atas warna celup) */
+  --art-sky-1: #c9dcec;
+  --art-sky-2: #e4edf5;
+  --art-sky-3: #d3e2ef;
+  --art-sun: #f2b33d;
+  --art-line: #0e2036;
+  --art-c1: #b9cfe4;
+  --art-c2: #a3bfd9;
+  --art-c3: #8bacd0;
+  --art-c4: #7399c4;
+  --art-c5: #5c83b4;
+  --art-ground: #2d5a8c;
+  --art-ground-2: #1f4570;
+
+  --radius: 8px;
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --primary: #f2b33d;
+  --primary-foreground: #0a1b2b;
+  --secondary: var(--chip);
+  --secondary-foreground: var(--ink);
+  --muted: var(--band-lift);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--chip);
+  --accent-foreground: var(--ink);
+  --destructive: #b83a3a;
+  --border: rgb(14 32 54 / 0.12);
+  --input: rgb(14 32 54 / 0.18);
+  --ring: #2d5a8c;
+  --chart-1: #2d5a8c;
+  --chart-2: #0b7a68;
+  --chart-3: #c98a14;
+  --chart-4: #b83a55;
+  --chart-5: #4f7db3;
+  --sidebar: var(--band);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: #f2b33d;
+  --sidebar-primary-foreground: #0a1b2b;
+  --sidebar-accent: var(--chip);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: rgb(14 32 54 / 0.1);
+  --sidebar-ring: #2d5a8c;
+  color-scheme: light;
+}
+
+.dark {
+  /* Nila Malam (dark) */
+  --canvas: #0a1b2b;
+  --band: #0c2031;
+  --band-lift: #102536;
+  --panel: #102536;
+  --edge: #1d3650;
+  --chip: #22405d;
+  --ink: #e9eff5;
+  --ink-2: #a3b5c8;
+  --ink-3: #6f86a0;
+  --kunyit: #f2b33d;
+  --kunyit-ink: #0a1b2b;
+  --kunyit-text: #f2b33d;
+  --sig-blue: #8fb0d8;
+  --sig-green: #49c7ae;
+  --sig-orange: #f2b33d;
+  --sig-rose: #f08a9b;
+  --perf-lead: #f2b33d;
+  --perf-base: #3a5675;
+  --perf-off: #16304a;
+  --hi: #f4f8fc;
+  --hi-ink: #0e2036;
+  --hi-sub: #5b6f86;
+  --hole: #07131f;
+
+  --art-sky-1: #07131f;
+  --art-sky-2: #0a1b2b;
+  --art-sky-3: #1a4560;
+  --art-sun: #f2b33d;
+  --art-line: #e9eff5;
+  --art-c1: #123350;
+  --art-c2: #17405f;
+  --art-c3: #1e4e70;
+  --art-c4: #285c80;
+  --art-c5: #336b8f;
+  --art-ground: #0d2a40;
+  --art-ground-2: #081a2a;
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: #0f2234;
+  --card-foreground: var(--ink);
+  --popover: #102536;
+  --popover-foreground: var(--ink);
+  --primary: #f2b33d;
+  --primary-foreground: #0a1b2b;
+  --secondary: #22405d;
+  --secondary-foreground: var(--ink);
+  --muted: #102536;
+  --muted-foreground: #a3b5c8;
+  --accent: #22405d;
+  --accent-foreground: var(--ink);
+  --destructive: #f26d6d;
+  --border: rgb(233 239 245 / 0.1);
+  --input: rgb(233 239 245 / 0.14);
+  --ring: #8fb0d8;
+  --chart-1: #8fb0d8;
+  --chart-2: #49c7ae;
+  --chart-3: #f2b33d;
+  --chart-4: #f08a9b;
+  --chart-5: #6f9fd0;
+  --sidebar: #0b1d2e;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: #f2b33d;
+  --sidebar-primary-foreground: #0a1b2b;
+  --sidebar-accent: #22405d;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: rgb(233 239 245 / 0.1);
+  --sidebar-ring: #8fb0d8;
+  color-scheme: dark;
+}
+
+/* Font: Cabinet Grotesk (tampilan) + Satoshi (isi) dari Fontshare,
+   Martian Mono (label) dari next/font. Variabel --font-martian dipasang di <html>. */
+:root {
+  --font-display: "Cabinet Grotesk", "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, "SFMono-Regular", monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-band: var(--band);
+  --color-band-lift: var(--band-lift);
+  --color-panel: var(--panel);
+  --color-edge: var(--edge);
+  --color-chip: var(--chip);
+  --color-mineral: var(--ink);
+  --color-subtle: var(--ink-2);
+  --color-faint: var(--ink-3);
+  --color-kunyit: var(--kunyit);
+  --color-kunyit-ink: var(--kunyit-ink);
+  --color-kunyit-text: var(--kunyit-text);
+  --color-sig-blue: var(--sig-blue);
+  --color-sig-green: var(--sig-green);
+  --color-sig-orange: var(--sig-orange);
+  --color-sig-violet: var(--sig-rose);
+  --color-hi: var(--hi);
+  --color-hi-ink: var(--hi-ink);
+  --color-hi-sub: var(--hi-sub);
+  --color-hole: var(--hole);
+  --font-sans: var(--font-body);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-xl: 16px;
+}
+
+@theme {
+  /* Skala abu-abu monoton (terang → gelap) bernuansa nila, supaya kelas lama
+     seperti bg-white dark:bg-gray-900 benar di kedua tema. */
+  --color-gray-50: #f3f6fa;
+  --color-gray-100: #e3eaf2;
+  --color-gray-200: #cbd7e4;
+  --color-gray-300: #a9bbce;
+  --color-gray-400: #8499b1;
+  --color-gray-500: #647c98;
+  --color-gray-600: #4b6480;
+  --color-gray-700: #263f59;
+  --color-gray-800: #162c42;
+  --color-gray-900: #0f2336;
+  --color-gray-950: #0a1b2b;
+
+  /* Indigo/purple lama menjadi biru luntur dan kunyit */
+  --color-indigo-50: #eef3f8;
+  --color-indigo-100: #dde6ef;
+  --color-indigo-200: #cfddec;
+  --color-indigo-300: #b8cde3;
+  --color-indigo-400: #8fb0d8;
+  --color-indigo-500: #4f7db3;
+  --color-indigo-600: #2d5a8c;
+  --color-indigo-700: #264c73;
+  --color-indigo-800: #1d3650;
+  --color-indigo-900: #22405d;
+  --color-purple-400: #f2b33d;
+  --color-purple-500: #d9962a;
+  --color-purple-600: #b87500;
+  --color-green-400: #49c7ae;
+  --color-green-500: #2fb59a;
+
+  --ease-batik: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    background: var(--canvas);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+  body {
+    overflow-x: clip;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--kunyit) 40%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--chip) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Skala tipografi. Display/heading = Cabinet Grotesk
+   berat 400, isi = Satoshi, label = Martian Mono.
+------------------------------------------------------------------- */
+@utility type-closing {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 9vw, 96px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6.4vw, 64px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+@utility type-quote {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+@utility type-heading {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 32px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+@utility type-card-heading {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+@utility type-feature {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+@utility type-body {
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+@utility type-small {
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@utility type-button {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+@utility type-caption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  @media (max-width: 640px) {
+    font-size: 11px;
+  }
+}
+
+/* Permukaan */
+@utility surface-band {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+  border-radius: 8px;
+}
+@utility surface-gradient {
+  background: linear-gradient(
+    color-mix(in srgb, var(--ink) 0%, transparent) 0%,
+    color-mix(in srgb, var(--ink) 5%, transparent) 100%
+  );
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 8px;
+}
+@utility surface-outline {
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editor Toast UI mengikuti tema aktif */
+.dark .toastui-editor-defaultUI,
+.dark .toastui-editor-defaultUI-toolbar,
+.dark .toastui-editor-md-container,
+.dark .toastui-editor-ww-container,
+.dark .toastui-editor-contents {
+  background-color: var(--canvas);
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+/* Toolbar editor mudah dipakai di layar kecil */
+@media (max-width: 640px) {
+  .toastui-editor-defaultUI-toolbar {
+    height: auto;
+    flex-wrap: wrap;
+  }
+}
