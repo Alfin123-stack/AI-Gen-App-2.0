@@ -22,7 +22,7 @@ export default function Page() {
           breadcrumbLd(
             [
               { name: "AIGen", path: "/" },
-              { name: locale === "id" ? "Alat" : "Tools", path: "/tools" },
+              { name: "Tools", path: "/tools" },
             ],
             locale
           ),

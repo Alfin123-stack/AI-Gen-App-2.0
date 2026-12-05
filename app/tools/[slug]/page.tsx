@@ -22,7 +22,7 @@ function meta(slug: string) {
   const cat = tpl.category[locale];
   return {
     tpl,
-    title: locale === "id" ? `${name}: Alat AI ${cat}` : `${name}: AI ${cat} Tool`,
+    title: `${name}: AI ${cat} Tool`,
     description: clip(tpl.desc[locale]),
     name,
   };
@@ -53,7 +53,7 @@ export default async function Page({ params }: Props) {
           breadcrumbLd(
             [
               { name: "AIGen", path: "/" },
-              { name: locale === "id" ? "Alat" : "Tools", path: "/tools" },
+              { name: "Tools", path: "/tools" },
               { name: m.name, path },
             ],
             locale
